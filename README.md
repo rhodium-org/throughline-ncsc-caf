@@ -13,6 +13,23 @@ reference its contributing outcomes as `caf:SR-0007`.
 > Objectives, all fourteen Principles and all forty-one Contributing Outcomes, each with its
 > published Indicators of Good Practice.
 
+## Before you rely on this
+
+**This source is deliberately not ratified.** It is a transcription of a published
+standard, not expert advice. Nobody here has judged whether a clause is right for your work.
+
+You can borrow it as it stands while you explore. Before you rely on it in production,
+make your own copy, have someone qualified check and ratify the items you use, and point
+your project at a tag of that copy. `tl check --deep-strict` (throughline 6.4.0 or later)
+names the items that still need ratifying.
+[Adopting a published source](https://github.com/rhodium-org/throughline/blob/main/ADOPTING_SOURCES.md)
+gives the steps.
+
+- **Checking an outcome:** find its number (`attrs.source_ref`, such as `A1.a`) in [NCSC
+  CAF 4.0](https://www.ncsc.gov.uk/collection/cyber-assessment-framework).
+- **Sharing your copy:** the CAF text is Crown copyright, under the Open Government
+  Licence v3.0. Keep the acknowledgement in [NOTICE](NOTICE).
+
 ## Status
 
 A grounded graph of
@@ -87,7 +104,8 @@ revision would be a new tag on this same repo. A consumer pins `caf@v4.0`.
 In a consuming project's `throughline.toml`:
 
 ```toml
-[sources.caf]
+[[sources]]
+namespace = "caf"
 url = "https://github.com/rhodium-org/throughline-ncsc-caf"
 ref = "v4.0"
 ```
